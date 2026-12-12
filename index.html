@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">L</div>
+      <div>
+        <div class="brand-name">Learnify<span>2026</span></div>
+        <small>YOUR LEARNING SPACE</small>
+      </div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+    <nav class="nav">
+      <button class="nav-btn active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+      <button class="nav-btn" data-page="courses">▣ <span>My Courses</span></button>
+      <button class="nav-btn" data-page="quiz">✦ <span>Quiz Centre</span></button>
+      <button class="nav-btn" data-page="flashcards">▤ <span>Flashcards</span></button>
+      <button class="nav-btn" data-page="notes">✎ <span>My Notes</span></button>
+      <button class="nav-btn" data-page="assignments">✓ <span>Assignments</span></button>
+    </nav>
+
+    <div class="nav-label">STUDY TOOLS</div>
+    <nav class="nav">
+      <button class="nav-btn" data-page="timetable">◷ <span>Timetable</span></button>
+      <button class="nav-btn" data-page="attendance">▦ <span>Attendance</span></button>
+      <button class="nav-btn" data-page="marks">％ <span>Marks Calculator</span></button>
+      <button class="nav-btn" data-page="calendar">▣ <span>Calendar</span></button>
+      <button class="nav-btn" data-page="coding">⌘ <span>Coding Lab</span></button>
+      <button class="nav-btn" data-page="games">♧ <span>Learning Games</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="nav-btn" data-page="settings">⚙ <span>Settings</span></button>
+      <div class="sidebar-user">
+        <div class="avatar">S</div>
+        <div><strong id="sidebarName">Student</strong><small>Personal workspace</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">YOUR LEARNING SPACE</div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSubtitle">Welcome to your personal study workspace.</p>
+      </div>
+      <div class="top-actions">
+        <input id="globalSearch" class="search" placeholder="Search this page..." />
+        <button class="icon-btn" id="themeButton" title="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">✦ YOUR PERSONAL STUDY SPACE</div>
+          <h2>Welcome back, <span id="welcomeName">Student</span>!</h2>
+          <p>Keep learning, keep growing. Every small step counts.</p>
+          <button class="btn" data-go="courses">Explore courses →</button>
+        </div>
+        <div class="hero-art">✦</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-icon purple">★</span><small>Total XP</small><strong id="xpStat">0</strong><p>Your learning points</p></div>
+        <div class="stat-card"><span class="stat-icon blue">▣</span><small>Lessons done</small><strong id="lessonStat">0</strong><p>Completed lessons</p></div>
+        <div class="stat-card"><span class="stat-icon pink">✎</span><small>Notes saved</small><strong id="noteStat">0</strong><p>Your study notes</p></div>
+        <div class="stat-card"><span class="stat-icon green">✓</span><small>Tasks done</small><strong id="taskStat">0</strong><p>Completed assignments</p></div>
+      </div>
+
+      <div class="section-heading"><div><h2>Continue learning</h2><p>Pick up where you left off.</p></div><button class="text-btn" data-go="courses">View all →</button></div>
+      <div class="content-grid" id="dashboardCourses"></div>
+
+      <div class="section-heading"><div><h2>Quick actions</h2><p>Your most-used study tools.</p></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-go="quiz"><span>✦</span><strong>Take a quiz</strong><small>Test your knowledge</small></button>
+        <button class="quick-card" data-go="notes"><span>✎</span><strong>Write notes</strong><small>Save your ideas</small></button>
+        <button class="quick-card" data-go="assignments"><span>✓</span><strong>Tasks</strong><small>Manage your work</small></button>
+        <button class="quick-card" data-go="games"><span>♧</span><strong>Play & learn</strong><small>Learn through games</small></button>
+      </div>
+    </section>
+
+    <section class="page" id="page-courses">
+      <div class="section-heading"><div><h2>Your courses</h2><p>Track your learning progress.</p></div><button class="btn" id="addCourse">+ Add course</button></div>
+      <div class="content-grid" id="courseList"></div>
+    </section>
+
+    <section class="page" id="page-quiz">
+      <div class="section-heading"><div><h2>Quiz Centre</h2><p>Answer questions and test yourself.</p></div></div>
+      <div class="panel quiz-panel">
+        <div class="quiz-top"><span class="pill">GENERAL KNOWLEDGE</span><span id="quizProgress">Question 1 of 5</span></div>
+        <div class="progress"><div id="quizBar"></div></div>
+        <h2 id="questionText">Loading question...</h2>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div class="quiz-bottom"><span id="quizFeedback">Choose your answer.</span><button class="btn" id="nextQuestion">Next question →</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-flashcards">
+      <div class="section-heading"><div><h2>Flashcards</h2><p>Remember important concepts with quick revision.</p></div><button class="btn" id="addFlashcard">+ Add card</button></div>
+      <div class="flash-wrap">
+        <div class="flash-count" id="flashCount">CARD 1</div>
+        <button class="flashcard" id="flashcard"><span id="flashText">Click to reveal</span><small>CLICK CARD TO FLIP</small></button>
+        <div class="flash-controls"><button class="btn secondary" id="prevFlash">← Previous</button><button class="btn" id="flipFlash">Flip card</button><button class="btn secondary" id="nextFlash">Next →</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-notes">
+      <div class="section-heading"><div><h2>My Notes</h2><p>Write and save your study notes.</p></div></div>
+      <div class="panel">
+        <label for="noteTitle">Note title</label>
+        <input id="noteTitle" placeholder="e.g. Science Chapter 1" />
+        <label for="noteBody">Your note</label>
+        <textarea id="noteBody" placeholder="Start writing your notes..."></textarea>
+        <button class="btn" id="saveNote">Save note</button>
+      </div>
+      <div class="section-heading"><div><h2>Saved notes</h2></div></div>
+      <div class="content-grid" id="notesList"></div>
+    </section>
+
+    <section class="page" id="page-assignments">
+      <div class="section-heading"><div><h2>Assignments</h2><p>Keep track of your homework and tasks.</p></div></div>
+      <div class="panel">
+        <label for="taskName">Assignment name</label>
+        <input id="taskName" placeholder="Enter assignment..." />
+        <label for="taskDate">Due date</label>
+        <input id="taskDate" type="date" />
+        <button class="btn" id="addTask">+ Add assignment</button>
+      </div>
+      <div class="section-heading"><div><h2>Your assignments</h2></div></div>
+      <div class="list" id="taskList"></div>
+    </section>
+
+    <section class="page" id="page-timetable">
+      <div class="section-heading"><div><h2>Study timetable</h2><p>Organise your daily study sessions.</p></div></div>
+      <div class="panel">
+        <label for="timeSubject">Subject or activity</label>
+        <input id="timeSubject" placeholder="e.g. Mathematics" />
+        <label for="timeSlot">Time</label>
+        <input id="timeSlot" type="time" />
+        <label for="timeDay">Day</label>
+        <select id="timeDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+        <button class="btn" id="addTime">+ Add session</button>
+      </div>
+      <div class="section-heading"><div><h2>Your schedule</h2></div></div>
+      <div class="list" id="timeList"></div>
+    </section>
+
+    <section class="page" id="page-attendance">
+      <div class="section-heading"><div><h2>Attendance tracker</h2><p>Keep a record of your classes.</p></div></div>
+      <div class="stats-grid attendance-stats">
+        <div class="stat-card"><small>Total classes</small><strong id="attendanceTotal">0</strong></div>
+        <div class="stat-card"><small>Present</small><strong id="attendancePresent">0</strong></div>
+        <div class="stat-card"><small>Attendance</small><strong id="attendancePercent">0%</strong></div>
+      </div>
+      <div class="panel">
+        <label for="attendanceSubject">Subject</label>
+        <input id="attendanceSubject" placeholder="e.g. English" />
+        <button class="btn" id="markPresent">Mark present</button>
+        <button class="btn secondary" id="markAbsent">Mark absent</button>
+      </div>
+      <div class="section-heading"><div><h2>Attendance history</h2></div></div>
+      <div class="list" id="attendanceList"></div>
+    </section>
+
+    <section class="page" id="page-marks">
+      <div class="section-heading"><div><h2>Marks calculator</h2><p>Calculate your percentage and grades.</p></div></div>
+      <div class="panel">
+        <label for="markSubject">Subject</label>
+        <input id="markSubject" placeholder="e.g. Science" />
+        <div class="form-row">
+          <div><label for="marksObtained">Marks obtained</label><input id="marksObtained" type="number" min="0" placeholder="85" /></div>
+          <div><label for="marksTotal">Total marks</label><input id="marksTotal" type="number" min="1" placeholder="100" /></div>
+        </div>
+        <button class="btn" id="calculateMarks">Calculate and save</button>
+      </div>
+      <div class="result-card" id="marksResult">Your results will appear here.</div>
+      <div class="section-heading"><div><h2>Saved results</h2></div></div>
+      <div class="list" id="marksList"></div>
+    </section>
+
+    <section class="page" id="page-calendar">
+      <div class="section-heading"><div><h2>Study calendar</h2><p>View today's date and create reminders.</p></div></div>
+      <div class="panel">
+        <h2 id="todayDate"></h2>
+        <label for="reminderText">Reminder</label>
+        <input id="reminderText" placeholder="e.g. Revise chapter 3" />
+        <label for="reminderDate">Date</label>
+        <input id="reminderDate" type="date" />
+        <button class="btn" id="addReminder">+ Add reminder</button>
+      </div>
+      <div class="section-heading"><div><h2>Your reminders</h2></div></div>
+      <div class="list" id="reminderList"></div>
+    </section>
+
+    <section class="page" id="page-coding">
+      <div class="section-heading"><div><h2>Coding Lab</h2><p>Experiment with HTML and see the result.</p></div></div>
+      <div class="panel">
+        <label for="codeInput">HTML code</label>
+        <textarea id="codeInput" class="code-input" spellcheck="false"><h1>Hello, Learnify!</h1>
+<p>I am learning to code.</p>
+<button onclick="alert('Great work!')">Click me</button></textarea>
+        <button class="btn" id="runCode">▶ Run code</button>
+      </div>
+      <div class="section-heading"><div><h2>Live preview</h2></div></div>
+      <iframe id="codePreview" title="Coding preview" sandbox="allow-scripts"></iframe>
+    </section>
+
+    <section class="page" id="page-games">
+      <div class="section-heading"><div><h2>Learning Games</h2><p>Practise with quick challenges.</p></div></div>
+      <div class="content-grid">
+        <div class="panel game-panel">
+          <span class="game-icon">✦</span><h2>Math Challenge</h2>
+          <p>Solve a quick maths question.</p>
+          <h2 id="mathQuestion">8 + 4 = ?</h2>
+          <input id="mathAnswer" type="number" placeholder="Your answer" />
+          <button class="btn" id="checkMath">Check answer</button>
+          <p id="mathFeedback"></p>
+          <button class="text-btn" id="newMath">New question ↻</button>
+        </div>
+        <div class="panel game-panel">
+          <span class="game-icon">▦</span><h2>Memory Challenge</h2>
+          <p>Remember the number sequence.</p>
+          <h2 id="memoryNumber">Ready?</h2>
+          <input id="memoryAnswer" placeholder="Enter the sequence" />
+          <button class="btn" id="startMemory">Start challenge</button>
+          <p id="memoryFeedback"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="section-heading"><div><h2>Settings</h2><p>Personalise your learning workspace.</p></div></div>
+      <div class="panel">
+        <label for="profileName">Your name</label>
+        <input id="profileName" placeholder="Enter your name" />
+        <button class="btn" id="saveProfile">Save profile</button>
+        <hr />
+        <div class="setting-row"><div><strong>Appearance</strong><p>Switch between dark and light mode.</p></div><button class="btn secondary" id="settingsTheme">Toggle theme</button></div>
+        <div class="setting-row"><div><strong>Export your data</strong><p>Download a backup of your Learnify data.</p></div><button class="btn secondary" id="exportData">Export</button></div>
+        <div class="setting-row"><div><strong>Reset app data</strong><p>Clear saved data from this browser.</p></div><button class="btn danger" id="resetData">Reset</button></div>
+      </div>
+      <p class="footer">LEARNIFY 2026 · KEEP LEARNING. KEEP GROWING.</p>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
